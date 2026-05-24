@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --ink: #1a1a18;
+    --ink-muted: #6b6b67;
+    --ink-faint: #b4b4af;
+    --accent: #2a5cff;
+    --accent-light: #eef1ff;
+    --border: #e2e1dc;
+    --card-bg: #ffffff;
+    --tag-bg: #ededea;
+    --danger: #e03434;
+    --danger-light: #fff0f0;
+    --success: #1a9e5e;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; background: rgba(247,246,243,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.85rem; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; color: var(--ink-muted); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 3rem 5rem; max-width: 900px; margin: 0 auto; opacity: 0; transform: translateY(24px); animation: fadeUp 0.8s ease forwards 0.1s; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .hero h1 { font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .hero h1 strong { font-weight: 500; }
+  .hero-desc { font-size: 1.1rem; color: var(--ink-muted); max-width: 520px; line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.4rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: inherit; }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost { background: transparent; color: var(--ink-muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--ink-muted); color: var(--ink); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #1a46e0; }
+  .btn-sm { padding: 0.4rem 0.9rem; font-size: 0.78rem; }
+
+  .hero-scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.4rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--ink-faint); letter-spacing: 0.08em; text-transform: uppercase; animation: bobble 2s ease-in-out infinite; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--ink-faint), transparent); }
+
+  section { padding: 6rem 3rem; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--border); }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text h2 { font-size: 2rem; font-weight: 300; letter-spacing: -0.02em; margin-bottom: 1.2rem; line-height: 1.2; }
+  .about-text p { color: var(--ink-muted); line-height: 1.8; margin-bottom: 1rem; font-weight: 300; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .skill-item { display: flex; align-items: center; gap: 0.6rem; font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--ink-muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  .projects-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+  .projects-header .section-label { margin-bottom: 0; }
+  .projects-list { display: flex; flex-direction: column; gap: 1rem; min-height: 80px; }
+
+  .empty-state { text-align: center; padding: 4rem 2rem; border: 2px dashed var(--border); border-radius: 12px; }
+  .empty-state p { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--ink-faint); margin-bottom: 1.2rem; }
+
+  .project-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.8rem 2.2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: start; transition: border-color 0.2s, box-shadow 0.2s; opacity: 0; transform: translateY(16px); }
+  .project-card.visible { animation: fadeUp 0.5s ease forwards; }
+  .project-card:hover { border-color: #c5d0ff; box-shadow: 0 4px 24px rgba(42,92,255,0.07); }
+  .project-card.featured-card { border-left: 3px solid var(--accent); }
+
+  .project-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+  .project-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--ink-faint); letter-spacing: 0.06em; }
+  .project-title { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; }
+  .project-link-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--accent); background: var(--accent-light); padding: 0.15rem 0.5rem; border-radius: 3px; text-decoration: none; }
+  .project-link-badge:hover { background: var(--accent); color: #fff; }
+  .project-desc { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.7; font-weight: 300; margin-bottom: 1rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag { padding: 0.25rem 0.65rem; border-radius: 4px; background: var(--tag-bg); font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 0.02em; }
+  .tag.featured { background: var(--accent-light); color: var(--accent); }
+  .tag.status-completed { background: #d1fae5; color: #065f46; }
+  .tag.status-in-progress { background: #fef3c7; color: #92400e; }
+  .tag.status-planned { background: #ededea; color: #6b6b67; }
+
+  .card-actions { display: none; flex-direction: column; gap: 0.4rem; }
+  .icon-btn { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink-muted); font-size: 0.85rem; transition: all 0.15s; }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .icon-btn.del:hover { border-color: var(--danger); color: var(--danger); background: #fff0f0; }
+
+  .timeline-item { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--border); }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-date { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--ink-faint); padding-top: 0.15rem; }
+  .timeline-content h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .timeline-company { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.6rem; }
+  .timeline-desc { font-size: 0.875rem; color: var(--ink-muted); line-height: 1.7; font-weight: 300; }
+
+  .contact-section { background: var(--ink); color: #fff; }
+  .contact-section .section-label { color: rgba(255,255,255,0.35); }
+  .contact-section .section-label::after { background: rgba(255,255,255,0.1); }
+  .contact-inner { max-width: 900px; margin: 0 auto; }
+  .contact-section h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .contact-section > div > p { color: rgba(255,255,255,0.5); font-weight: 300; margin-bottom: 2.5rem; max-width: 480px; line-height: 1.7; }
+  .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .contact-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.4rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; text-decoration: none; font-family: 'DM Mono', monospace; letter-spacing: 0.02em; transition: all 0.2s; }
+  .contact-link-white { background: #fff; color: var(--ink); }
+  .contact-link-white:hover { background: var(--accent); color: #fff; }
+  .contact-link-outline { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.15); }
+  .contact-link-outline:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: rgba(255,255,255,0.2); letter-spacing: 0.04em; }
+  .divider { width: 100%; height: 1px; background: var(--border); max-width: 900px; margin: 0 auto; }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; z-index: 500; background: rgba(26,26,24,0.55); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--card-bg); border-radius: 14px; padding: 2.5rem; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; transform: translateY(16px) scale(0.98); transition: transform 0.25s; box-shadow: 0 24px 80px rgba(0,0,0,0.18); }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+  .modal-title { font-size: 1.1rem; font-weight: 500; }
+  .modal-close { background: none; border: none; cursor: pointer; color: var(--ink-muted); font-size: 1.3rem; line-height: 1; padding: 0.2rem 0.4rem; border-radius: 4px; transition: color 0.15s; }
+  .modal-close:hover { color: var(--ink); }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label { display: block; font-size: 0.75rem; font-weight: 500; color: var(--ink-muted); margin-bottom: 0.4rem; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'DM Mono', monospace; }
+  .form-input, .form-textarea, .form-select { width: 100%; padding: 0.65rem 0.9rem; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--ink); transition: border-color 0.15s, box-shadow 0.15s; outline: none; }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(42,92,255,0.1); }
+  .form-textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+  .form-hint { font-size: 0.75rem; color: var(--ink-faint); margin-top: 0.35rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-check { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; cursor: pointer; font-size: 0.88rem; color: var(--ink-muted); }
+  .form-check input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+  .form-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
+  .toast { position: fixed; bottom: 2rem; right: 2rem; z-index: 600; background: var(--ink); color: #fff; padding: 0.75rem 1.2rem; border-radius: 8px; font-size: 0.82rem; font-family: 'DM Mono', monospace; transform: translateY(12px); opacity: 0; transition: all 0.25s; pointer-events: none; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { background: var(--success); }
+
+  /* Admin mode — hidden by default */
+  .admin-only { display: none !important; }
+  body.admin-mode .admin-only { display: flex !important; }
+  body.admin-mode .card-actions { display: flex !important; }
+
+  /* Subtle admin indicator */
+  .admin-badge { position: fixed; bottom: 1.2rem; left: 1.2rem; z-index: 300; background: var(--accent); color: #fff; font-family: 'DM Mono', monospace; font-size: 0.68rem; padding: 0.3rem 0.7rem; border-radius: 20px; letter-spacing: 0.06em; display: none; align-items: center; gap: 0.4rem; cursor: pointer; }
+  body.admin-mode .admin-badge { display: flex; }
+
+  /* PIN overlay */
+  .pin-overlay { position: fixed; inset: 0; z-index: 600; background: rgba(26,26,24,0.6); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .pin-overlay.open { opacity: 1; pointer-events: all; }
+  .pin-box { background: var(--card-bg); border-radius: 14px; padding: 2.5rem; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,0.18); transform: scale(0.96); transition: transform 0.2s; }
+  .pin-overlay.open .pin-box { transform: scale(1); }
+  .pin-box h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .pin-box p { font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 1.5rem; }
+  .pin-dots { display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .pin-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--border); transition: background 0.15s, border-color 0.15s; }
+  .pin-dot.filled { background: var(--accent); border-color: var(--accent); }
+  .pin-dot.error { background: var(--danger); border-color: var(--danger); }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .pin-key { padding: 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 1rem; font-family: 'DM Mono', monospace; cursor: pointer; transition: all 0.15s; color: var(--ink); }
+  .pin-key:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+  .pin-key:active { transform: scale(0.94); }
+  .pin-cancel { margin-top: 1rem; font-size: 0.8rem; color: var(--ink-faint); background: none; border: none; cursor: pointer; font-family: 'DM Mono', monospace; }
+  .pin-cancel:hover { color: var(--ink-muted); }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes bobble { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    .project-card { grid-template-columns: 1fr; padding: 1.4rem; }
+    .card-actions { flex-direction: row; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .modal { padding: 1.5rem; }
+  }
+
+  /* ── SPLIT BUTTON ── */
+  .split-btn { position: relative; display: none; align-items: stretch; border-radius: 6px; overflow: visible; }
+  body.admin-mode .split-btn { display: flex !important; }
+  .split-main { border-radius: 6px 0 0 6px !important; border-right: 1px solid rgba(255,255,255,0.25) !important; }
+  .split-arrow { border-radius: 0 6px 6px 0 !important; padding-left: 0.5rem !important; padding-right: 0.5rem !important; font-size: 0.7rem !important; }
+  .split-dropdown { position: absolute; top: calc(100% + 6px); right: 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); min-width: 200px; z-index: 400; overflow: hidden; display: none; }
+  .split-dropdown.open { display: block; }
+  .dropdown-item { display: block; width: 100%; padding: 0.75rem 1rem; text-align: left; background: none; border: none; font-family: inherit; font-size: 0.85rem; color: var(--ink); cursor: pointer; transition: background 0.15s; }
+  .dropdown-item:hover { background: var(--accent-light); color: var(--accent); }
+
+  /* ── GITHUB MODAL ── */
+  .gh-modal-overlay { position: fixed; inset: 0; z-index: 510; background: rgba(26,26,24,0.55); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .gh-modal-overlay.open { opacity: 1; pointer-events: all; }
+  .gh-modal { background: var(--card-bg); border-radius: 14px; padding: 2.5rem; width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; transform: translateY(16px) scale(0.98); transition: transform 0.25s; box-shadow: 0 24px 80px rgba(0,0,0,0.18); }
+  .gh-modal-overlay.open .gh-modal { transform: translateY(0) scale(1); }
+  .gh-step { display: none; }
+  .gh-step.active { display: block; }
+  .gh-repo-list { display: flex; flex-direction: column; gap: 0.5rem; max-height: 340px; overflow-y: auto; margin-top: 1rem; }
+  .gh-repo-item { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1rem; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s; gap: 1rem; }
+  .gh-repo-item:hover { border-color: var(--accent); background: var(--accent-light); }
+  .gh-repo-item.selected { border-color: var(--accent); background: var(--accent-light); }
+  .gh-repo-name { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.15rem; }
+  .gh-repo-meta { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--ink-faint); display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .gh-repo-check { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+  .gh-repo-item.selected .gh-repo-check { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .gh-loading { text-align: center; padding: 2rem; color: var(--ink-muted); font-family: 'DM Mono', monospace; font-size: 0.8rem; }
+  .gh-error { padding: 0.75rem 1rem; background: #fff0f0; border: 1px solid #f5c0c0; border-radius: 7px; color: var(--danger); font-size: 0.85rem; margin-top: 0.75rem; display: none; }
+  .gh-preview { background: var(--bg); border-radius: 8px; padding: 1.2rem; margin-top: 1rem; border: 1px solid var(--border); }
+  .gh-preview-title { font-weight: 500; font-size: 1rem; margin-bottom: 0.4rem; }
+  .gh-preview-desc { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.8rem; line-height: 1.6; }
+  .gh-steps-nav { display: flex; gap: 0.75rem; justify-content: space-between; margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid var(--border); align-items: center; }
+  .gh-step-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--ink-faint); letter-spacing: 0.06em; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">MarcSimTech.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div style="position:relative;">
+  <section class="hero" id="home">
+    <p class="hero-eyebrow">Software Engineer · Backend Engineer · Devops Engineer - Open to opportunities</p>
+    <h1>Interactive experiences<br><strong>engineered right.</strong></h1>
+    <p class="hero-desc">I build software that turns ideas into usable products — balancing engineering precision with user experience.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View my work ↓</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </section>
+  <div class="hero-scroll-hint"><div class="scroll-line"></div>scroll</div>
+</div>
+
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">About me</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Engineer by trade,<br>where creativity meets code.</h2>
+        <p>I’m a software engineer with a passion for building reliable, well-crafted systems. I enjoy working across the stack — designing APIs, optimizing databases, building interfaces that feel effortless to use, and working with DevOps practices. I’m also expanding into MLOps to build and support intelligent systems at scale.</p>
+        <p>When I’m not writing code, I spend time learning more about distributed systems, experimenting with open-source tools, and improving my engineering skills through side projects.</p>
+      </div>
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:1rem;">Tech stack</p>
+        <div class="skills-grid">
+          <div class="skill-item"><span class="skill-dot"></span>Python</div>
+          <div class="skill-item"><span class="skill-dot"></span>JavaScript & TypeScript</div>
+          <div class="skill-item"><span class="skill-dot"></span>APIs</div>
+          <div class="skill-item"><span class="skill-dot"></span>Node.js</div>
+          <div class="skill-item"><span class="skill-dot"></span>PostgreSQL</div>
+          <div class="skill-item"><span class="skill-dot"></span>Docker</div>
+          <div class="skill-item"><span class="skill-dot"></span>AWS</div>
+          <div class="skill-item"><span class="skill-dot"></span>CI/CD</div>
+          <div class="skill-item"><span class="skill-dot"></span>GraphQL</div>
+          <div class="skill-item"><span class="skill-dot"></span>Kubernetes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="section-inner">
+    <div class="projects-header">
+      <p class="section-label" style="margin-bottom:0;">Projects</p>
+      <div class="split-btn admin-only" id="addProjectWrap">
+        <button class="btn btn-accent btn-sm split-main" id="addProjectBtn">+ Add project</button>
+        <button class="btn btn-accent btn-sm split-arrow" id="addDropdownBtn" aria-label="More options">&#9662;</button>
+        <div class="split-dropdown" id="addDropdown">
+          <button class="dropdown-item" id="addManualBtn">&#9998;&nbsp; Add manually</button>
+          <button class="dropdown-item" id="addGithubBtn">&#128025;&nbsp; Import from GitHub</button>
+        </div>
+      </div>
+    </div>
+    <div class="projects-list" id="projectsList"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label">Experience</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2025 — Present</div>
+        <div class="timeline-content">
+          <h3>Backend Engineer</h3>
+          <p class="timeline-company">Fiverr</p>
+          <p class="timeline-desc">As a freelance backend engineer, I developed strong problem-solving, API integration, database management and server-side development skills while building scalable web applications. Freelancing also strengthens my communication, project management and ability to deliver reliable solutions independently for clients.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2024 — 2025</div>
+        <div class="timeline-content">
+          <h3>Junior Software Engineer</h3>
+          <p class="timeline-company">Fiverr</p>
+          <p class="timeline-desc">As a junior software engineer, I gained experience in building and maintaining software applications while improving my coding, debugging, and problem-solving skills. I also learned how to collaborate within development teams, follow best practices, and contribute to real-world projects effectively.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2019 — 2020</div>
+        <div class="timeline-content">
+          <h3>Industrial Attachment</h3>
+          <p class="timeline-company">Context Experts Agency</p>
+          <p class="timeline-desc">Had Practical Experience on Full-Stack development, Software Architecture, System Design, application security and Software Project management.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <p class="section-label">Contact   +254716928066</p>
+    <h2>Future ready<br>Development.</h2>
+    <p>I'm open to part-time roles, hybrid roles, freelance projects, and interesting collaborations. Feel free to reach out — I reply within 24 hours.</p>
+    <div class="contact-links">
+      <a href="mailto:marcsimtech@gmail.com" class="contact-link contact-link-white">marcsimtech@gmail.com</a>
+      <a href="https://github.com/MarcSimTech" target="_blank" class="contact-link contact-link-outline">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/marcel-simiyu-682151338/" target="_blank" class="contact-link contact-link-outline">LinkedIn ↗</a>
+      <a href="#" class="contact-link contact-link-outline">Resume / CV ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2026 Marcel Simiyu. All rights reserved.</span>
+  <span class="footer-copy">Nairobi, Kenya</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Add project</h2>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="f-title">Project title *</label>
+      <input class="form-input" id="f-title" type="text" placeholder="e.g. Distributed Task Queue" maxlength="80">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="f-desc">Description *</label>
+      <textarea class="form-textarea" id="f-desc" placeholder="What does this project do? What problem does it solve?"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="f-tags">Tech tags</label>
+        <input class="form-input" id="f-tags" type="text" placeholder="Python, Redis, Docker">
+        <p class="form-hint">Comma-separated</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-link">Project link</label>
+        <input class="form-input" id="f-link" type="url" placeholder="https://github.com/...">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="f-status">Status</label>
+        <select class="form-select" id="f-status">
+          <option value="completed">Completed</option>
+          <option value="in-progress">In Progress</option>
+          <option value="planned">Planned</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Options</label>
+        <label class="form-check">
+          <input type="checkbox" id="f-featured">
+          Mark as featured
+        </label>
+        <p class="form-hint" style="margin-top:0.5rem;">Adds blue accent border</p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+      <button class="btn btn-accent" id="modalSave">Save project</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN BADGE -->
+<div class="admin-badge" id="adminBadge" title="Click to exit admin mode">⚙ admin mode · click to exit</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- PIN OVERLAY -->
+<div class="pin-overlay" id="pinOverlay">
+  <div class="pin-box">
+    <h3>Admin access</h3>
+    <p>Enter your 4-digit PIN to manage projects</p>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" data-k="1">1</button>
+      <button class="pin-key" data-k="2">2</button>
+      <button class="pin-key" data-k="3">3</button>
+      <button class="pin-key" data-k="4">4</button>
+      <button class="pin-key" data-k="5">5</button>
+      <button class="pin-key" data-k="6">6</button>
+      <button class="pin-key" data-k="7">7</button>
+      <button class="pin-key" data-k="8">8</button>
+      <button class="pin-key" data-k="9">9</button>
+      <button class="pin-key" data-k="⌫" style="font-size:0.9rem;">⌫</button>
+      <button class="pin-key" data-k="0">0</button>
+      <button class="pin-key" data-k="✓" style="background:var(--accent-light);color:var(--accent);border-color:var(--accent);">✓</button>
+    </div>
+    <button class="pin-cancel" id="pinCancel">Cancel</button>
+  </div>
+</div>
+
+<!-- GITHUB IMPORT MODAL -->
+<div class="gh-modal-overlay" id="ghOverlay">
+  <div class="gh-modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="ghModalTitle">Import from GitHub</h2>
+      <button class="modal-close" id="ghClose">&#10005;</button>
+    </div>
+
+    <!-- Step 1: username + token -->
+    <div class="gh-step active" id="ghStep1">
+      <div class="form-group">
+        <label class="form-label" for="gh-username">GitHub username *</label>
+        <input class="form-input" id="gh-username" type="text" placeholder="e.g. torvalds">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="gh-token">Personal access token <span style="color:var(--ink-faint);font-weight:300;">(optional, for private repos)</span></label>
+        <input class="form-input" id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxx">
+        <p class="form-hint">Settings → Developer settings → Personal access tokens → Fine-grained. Only needs <strong>repo: read</strong> scope. Never stored anywhere.</p>
+      </div>
+      <div class="gh-error" id="ghError1"></div>
+      <div class="gh-steps-nav">
+        <span class="gh-step-label">Step 1 of 3</span>
+        <div style="display:flex;gap:0.75rem;">
+          <button class="btn btn-ghost" id="ghCancel1">Cancel</button>
+          <button class="btn btn-accent" id="ghFetchBtn">Fetch repos &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: pick repos -->
+    <div class="gh-step" id="ghStep2">
+      <p style="font-size:0.85rem;color:var(--ink-muted);">Select one or more repositories to import as projects.</p>
+      <div class="gh-repo-list" id="ghRepoList"><div class="gh-loading">Loading repositories...</div></div>
+      <div class="gh-error" id="ghError2"></div>
+      <div class="gh-steps-nav">
+        <span class="gh-step-label">Step 2 of 3</span>
+        <div style="display:flex;gap:0.75rem;">
+          <button class="btn btn-ghost" id="ghBack2">&#8592; Back</button>
+          <button class="btn btn-accent" id="ghNextBtn">Preview &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: preview & confirm -->
+    <div class="gh-step" id="ghStep3">
+      <p style="font-size:0.85rem;color:var(--ink-muted);margin-bottom:0.5rem;">Review and edit before adding to your portfolio.</p>
+      <div id="ghPreviews"></div>
+      <div class="gh-steps-nav">
+        <span class="gh-step-label">Step 3 of 3</span>
+        <div style="display:flex;gap:0.75rem;">
+          <button class="btn btn-ghost" id="ghBack3">&#8592; Back</button>
+          <button class="btn btn-accent" id="ghImportBtn">&#10003; Add to portfolio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'portfolio_projects_v2';
+
+const DEFAULT_PROJECTS = [
+  { id:'1', title:'Distributed Task Queue', desc:'A high-throughput job scheduling system capable of handling 50k+ tasks/second. Built with a Redis-backed priority queue, worker autoscaling, and a real-time monitoring dashboard.', tags:['Python','Redis','Docker','Prometheus'], link:'', featured:true, status:'completed' },
+  { id:'2', title:'API Gateway & Auth Service', desc:'Zero-trust authentication gateway supporting OAuth 2.0, JWT, and API key flows. Handles rate limiting, request logging, and multi-tenant access control at scale.', tags:['Node.js','TypeScript','PostgreSQL','Nginx'], link:'', featured:false, status:'completed' },
+  { id:'3', title:'Data Pipeline Framework', desc:'Declarative ETL pipeline builder for ingesting, transforming, and loading data from 20+ source connectors into a central data warehouse with lineage tracking.', tags:['Python','Apache Airflow','BigQuery','dbt'], link:'', featured:false, status:'in-progress' },
+  { id:'4', title:'Real-time Collaboration Tool', desc:'A multiplayer document editor using operational transforms for conflict-free concurrent editing, presence indicators, and a comment/review workflow.', tags:['React','WebSocket','CRDTs','Rust'], link:'', featured:false, status:'planned' },
+];
+
+function loadProjects() {
+  try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : DEFAULT_PROJECTS; }
+  catch { return DEFAULT_PROJECTS; }
+}
+function saveProjects(p) { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }
+
+let projects = loadProjects();
+
+const STATUS_LABEL = { completed:'Completed', 'in-progress':'In Progress', planned:'Planned' };
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function render() {
+  const list = document.getElementById('projectsList');
+  list.innerHTML = '';
+
+  if (!projects.length) {
+    list.innerHTML = `<div class="empty-state">
+      <p>// no projects yet</p>
+      <button class="btn btn-accent btn-sm" onclick="openModal()">+ Add your first project</button>
+    </div>`;
+    return;
+  }
+
+  projects.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'project-card' + (p.featured ? ' featured-card' : '');
+
+    const statusClass = 'status-' + (p.status || 'completed');
+    const tagsHtml = [
+      p.featured ? '<span class="tag featured">Featured</span>' : '',
+      '<span class="tag ' + statusClass + '">' + esc(STATUS_LABEL[p.status] || p.status) + '</span>',
+      ...(p.tags||[]).map(t => '<span class="tag">' + esc(t) + '</span>')
+    ].filter(Boolean).join('');
+
+    const linkHtml = p.link
+      ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener" class="project-link-badge">↗ view</a>'
+      : '';
+
+    card.innerHTML =
+      '<div>' +
+        '<div class="project-header">' +
+          '<span class="project-num">' + String(i+1).padStart(2,'0') + '</span>' +
+          '<h3 class="project-title">' + esc(p.title) + '</h3>' +
+          linkHtml +
+        '</div>' +
+        '<p class="project-desc">' + esc(p.desc) + '</p>' +
+        '<div class="project-tags">' + tagsHtml + '</div>' +
+      '</div>' +
+      '<div class="card-actions">' +
+        '<button class="icon-btn" title="Edit" onclick="openModal(\'' + p.id + '\')">✎</button>' +
+        '<button class="icon-btn del" title="Delete" onclick="deleteProject(\'' + p.id + '\')">✕</button>' +
+      '</div>';
+
+    list.appendChild(card);
+    setTimeout(() => card.classList.add('visible'), i * 70 + 50);
+  });
+}
+
+// Modal refs
+const overlay    = document.getElementById('modalOverlay');
+const modalTitle = document.getElementById('modalTitle');
+const fTitle     = document.getElementById('f-title');
+const fDesc      = document.getElementById('f-desc');
+const fTags      = document.getElementById('f-tags');
+const fLink      = document.getElementById('f-link');
+const fStatus    = document.getElementById('f-status');
+const fFeatured  = document.getElementById('f-featured');
+let editingId    = null;
+
+function openModal(id) {
+  editingId = id || null;
+  if (id) {
+    const p = projects.find(x => x.id === id);
+    if (!p) return;
+    modalTitle.textContent = 'Edit project';
+    fTitle.value = p.title; fDesc.value = p.desc;
+    fTags.value  = (p.tags||[]).join(', '); fLink.value = p.link || '';
+    fStatus.value = p.status || 'completed'; fFeatured.checked = !!p.featured;
+  } else {
+    modalTitle.textContent = 'Add project';
+    fTitle.value=''; fDesc.value=''; fTags.value='';
+    fLink.value=''; fStatus.value='completed'; fFeatured.checked=false;
+  }
+  overlay.classList.add('open');
+  setTimeout(() => fTitle.focus(), 150);
+}
+
+function closeModal() { overlay.classList.remove('open'); editingId = null; }
+
+function saveModal() {
+  const title = fTitle.value.trim();
+  const desc  = fDesc.value.trim();
+  if (!title || !desc) { showToast('Title and description are required.', false); fTitle.focus(); return; }
+
+  const project = {
+    id: editingId || Date.now().toString(),
+    title, desc,
+    tags: fTags.value.split(',').map(t=>t.trim()).filter(Boolean),
+    link: fLink.value.trim(),
+    status: fStatus.value,
+    featured: fFeatured.checked
+  };
+
+  if (editingId) {
+    const idx = projects.findIndex(x => x.id === editingId);
+    if (idx !== -1) projects[idx] = project;
+    showToast('Project updated ✓', true);
+  } else {
+    projects.push(project);
+    showToast('Project added ✓', true);
+  }
+
+  saveProjects(projects);
+  render();
+  closeModal();
+}
+
+function deleteProject(id) {
+  if (!confirm('Remove this project from your portfolio?')) return;
+  projects = projects.filter(p => p.id !== id);
+  saveProjects(projects);
+  render();
+  showToast('Project removed.', false);
+}
+
+let toastTimer;
+function showToast(msg, success) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (success ? ' success' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── SPLIT BUTTON ──
+const addDropdownBtn = document.getElementById('addDropdownBtn');
+const addDropdown    = document.getElementById('addDropdown');
+const addProjectBtn  = document.getElementById('addProjectBtn');
+
+addProjectBtn.addEventListener('click', () => { addDropdown.classList.remove('open'); openModal(); });
+addDropdownBtn.addEventListener('click', e => { e.stopPropagation(); addDropdown.classList.toggle('open'); });
+document.getElementById('addManualBtn').addEventListener('click', () => { addDropdown.classList.remove('open'); openModal(); });
+document.getElementById('addGithubBtn').addEventListener('click', () => { addDropdown.classList.remove('open'); openGH(); });
+document.addEventListener('click', () => addDropdown.classList.remove('open'));
+
+// ── GITHUB IMPORT ──
+const ghOverlay  = document.getElementById('ghOverlay');
+let ghRepos = [], ghSelected = [], ghToken = '';
+
+function openGH() {
+  ghRepos = []; ghSelected = []; ghToken = '';
+  document.getElementById('gh-username').value = '';
+  document.getElementById('gh-token').value = '';
+  document.getElementById('ghError1').style.display = 'none';
+  setGHStep(1);
+  ghOverlay.classList.add('open');
+  setTimeout(() => document.getElementById('gh-username').focus(), 150);
+}
+function closeGH() { ghOverlay.classList.remove('open'); }
+function setGHStep(n) {
+  document.querySelectorAll('.gh-step').forEach((s,i) => s.classList.toggle('active', i+1 === n));
+  document.getElementById('ghModalTitle').textContent =
+    n === 1 ? 'Import from GitHub' : n === 2 ? 'Select repositories' : 'Preview & confirm';
+}
+
+async function fetchRepos() {
+  const username = document.getElementById('gh-username').value.trim();
+  const token    = document.getElementById('gh-token').value.trim();
+  const errEl    = document.getElementById('ghError1');
+  errEl.style.display = 'none';
+  if (!username) { errEl.textContent = 'Please enter a GitHub username.'; errEl.style.display = 'block'; return; }
+
+  const btn = document.getElementById('ghFetchBtn');
+  btn.textContent = 'Fetching...'; btn.disabled = true;
+
+  try {
+    ghToken = token;
+    const headers = token ? { Authorization: 'token ' + token } : {};
+    const res = await fetch('https://api.github.com/users/' + encodeURIComponent(username) + '/repos?per_page=100&sort=updated', { headers });
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}));
+      throw new Error(d.message || 'GitHub returned ' + res.status);
+    }
+    ghRepos = await res.json();
+    ghSelected = [];
+    renderRepoList();
+    setGHStep(2);
+  } catch(err) {
+    errEl.textContent = 'Error: ' + err.message;
+    errEl.style.display = 'block';
+  } finally {
+    btn.textContent = 'Fetch repos →'; btn.disabled = false;
+  }
+}
+
+function renderRepoList() {
+  const el = document.getElementById('ghRepoList');
+  if (!ghRepos.length) { el.innerHTML = '<div class="gh-loading">No public repositories found.</div>'; return; }
+  el.innerHTML = ghRepos.map(r => {
+    const sel = ghSelected.includes(r.id);
+    const lang = r.language || '';
+    const stars = r.stargazers_count || 0;
+    return '<div class="gh-repo-item' + (sel ? ' selected' : '') + '" data-id="' + r.id + '" onclick="toggleRepo(' + r.id + ')">' +
+      '<div>' +
+        '<div class="gh-repo-name">' + esc(r.name) + '</div>' +
+        '<div class="gh-repo-meta">' +
+          (lang ? '<span>' + esc(lang) + '</span>' : '') +
+          (stars ? '<span>&#9733; ' + stars + '</span>' : '') +
+          (r.fork ? '<span>fork</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="gh-repo-check">' + (sel ? '&#10003;' : '') + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function toggleRepo(id) {
+  const idx = ghSelected.indexOf(id);
+  if (idx === -1) ghSelected.push(id); else ghSelected.splice(idx, 1);
+  renderRepoList();
+}
+
+async function showPreviews() {
+  const errEl = document.getElementById('ghError2');
+  errEl.style.display = 'none';
+  if (!ghSelected.length) { errEl.textContent = 'Select at least one repository.'; errEl.style.display = 'block'; return; }
+
+  const btn = document.getElementById('ghNextBtn');
+  btn.textContent = 'Loading...'; btn.disabled = true;
+
+  try {
+    const headers = ghToken ? { Authorization: 'token ' + ghToken } : {};
+    const chosen = ghRepos.filter(r => ghSelected.includes(r.id));
+
+    // fetch languages for each repo
+    const withLangs = await Promise.all(chosen.map(async r => {
+      try {
+        const res = await fetch(r.languages_url, { headers });
+        const langs = res.ok ? await res.json() : {};
+        return { ...r, langList: Object.keys(langs) };
+      } catch { return { ...r, langList: r.language ? [r.language] : [] }; }
+    }));
+
+    const container = document.getElementById('ghPreviews');
+    container.innerHTML = withLangs.map((r, i) => {
+      const tags = r.langList.length ? r.langList : (r.topics||[]);
+      return '<div class="gh-preview" id="ghprev-' + i + '">' +
+        '<div class="form-group" style="margin-bottom:0.8rem;">' +
+          '<label class="form-label">Title</label>' +
+          '<input class="form-input" id="ghp-title-' + i + '" value="' + esc(r.name) + '">' +
+        '</div>' +
+        '<div class="form-group" style="margin-bottom:0.8rem;">' +
+          '<label class="form-label">Description</label>' +
+          '<textarea class="form-textarea" id="ghp-desc-' + i + '" style="min-height:70px;">' + esc(r.description || '') + '</textarea>' +
+        '</div>' +
+        '<div class="form-row">' +
+          '<div class="form-group" style="margin-bottom:0;">' +
+            '<label class="form-label">Tags</label>' +
+            '<input class="form-input" id="ghp-tags-' + i + '" value="' + esc(tags.join(', ')) + '">' +
+          '</div>' +
+          '<div class="form-group" style="margin-bottom:0;">' +
+            '<label class="form-label">Status</label>' +
+            '<select class="form-select" id="ghp-status-' + i + '">' +
+              '<option value="completed">Completed</option>' +
+              '<option value="in-progress"' + (r.pushed_at && new Date(r.pushed_at) > new Date(Date.now()-90*86400000) ? ' selected' : '') + '>In Progress</option>' +
+              '<option value="planned">Planned</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    // store withLangs for import step
+    ghOverlay._withLangs = withLangs;
+    setGHStep(3);
+  } catch(err) {
+    errEl.textContent = 'Error: ' + err.message;
+    errEl.style.display = 'block';
+  } finally {
+    btn.textContent = 'Preview →'; btn.disabled = false;
+  }
+}
+
+function importRepos() {
+  const withLangs = ghOverlay._withLangs || [];
+  let added = 0;
+  withLangs.forEach((r, i) => {
+    const title = document.getElementById('ghp-title-' + i).value.trim();
+    const desc  = document.getElementById('ghp-desc-'  + i).value.trim();
+    const tags  = document.getElementById('ghp-tags-'  + i).value.split(',').map(t=>t.trim()).filter(Boolean);
+    const status= document.getElementById('ghp-status-'+ i).value;
+    if (!title) return;
+    // skip if already in portfolio (by title)
+    if (projects.some(p => p.title.toLowerCase() === title.toLowerCase())) return;
+    projects.push({ id: Date.now().toString() + i, title, desc, tags, link: r.html_url, status, featured: false });
+    added++;
+  });
+  saveProjects(projects);
+  render();
+  closeGH();
+  showToast(added + ' project' + (added !== 1 ? 's' : '') + ' added ✓', true);
+}
+
+document.getElementById('ghClose').addEventListener('click', closeGH);
+document.getElementById('ghCancel1').addEventListener('click', closeGH);
+document.getElementById('ghFetchBtn').addEventListener('click', fetchRepos);
+document.getElementById('ghBack2').addEventListener('click', () => setGHStep(1));
+document.getElementById('ghNextBtn').addEventListener('click', showPreviews);
+document.getElementById('ghBack3').addEventListener('click', () => setGHStep(2));
+document.getElementById('ghImportBtn').addEventListener('click', importRepos);
+ghOverlay.addEventListener('click', e => { if (e.target === ghOverlay) closeGH(); });
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalCancel').addEventListener('click', closeModal);
+document.getElementById('modalSave').addEventListener('click', saveModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+
+// ── ADMIN / PIN ──
+// Change this PIN to whatever you like
+const ADMIN_PIN = '1932';
+const PIN_KEY   = 'portfolio_admin_session';
+
+let pinBuffer = '';
+const pinOverlay = document.getElementById('pinOverlay');
+const pinDots    = document.getElementById('pinDots').children;
+
+function openPIN() {
+  pinBuffer = '';
+  updateDots();
+  pinOverlay.classList.add('open');
+}
+function closePIN() {
+  pinOverlay.classList.remove('open');
+  pinBuffer = '';
+  updateDots();
+}
+
+function updateDots(state) {
+  for (let i = 0; i < 4; i++) {
+    pinDots[i].className = 'pin-dot' +
+      (state === 'error' ? ' error' : pinBuffer.length > i ? ' filled' : '');
+  }
+}
+
+function handlePinKey(k) {
+  if (k === '⌫') { pinBuffer = pinBuffer.slice(0,-1); updateDots(); return; }
+  if (k === '✓' || pinBuffer.length === 4) { checkPIN(); return; }
+  if (pinBuffer.length < 4) { pinBuffer += k; updateDots(); }
+  if (pinBuffer.length === 4) setTimeout(checkPIN, 120);
+}
+
+function checkPIN() {
+  if (pinBuffer === ADMIN_PIN) {
+    sessionStorage.setItem(PIN_KEY, '1');
+    enableAdmin();
+    closePIN();
+    showToast('Admin mode on ✓', true);
+  } else {
+    updateDots('error');
+    pinBuffer = '';
+    setTimeout(() => updateDots(), 700);
+  }
+}
+
+function enableAdmin()  { document.body.classList.add('admin-mode'); }
+function disableAdmin() { document.body.classList.remove('admin-mode'); sessionStorage.removeItem(PIN_KEY); showToast('Admin mode off.', false); }
+
+document.querySelectorAll('.pin-key').forEach(btn => {
+  btn.addEventListener('click', () => handlePinKey(btn.dataset.k));
+});
+document.getElementById('pinCancel').addEventListener('click', closePIN);
+document.getElementById('adminBadge').addEventListener('click', disableAdmin);
+
+// Keyboard shortcut: Ctrl+Shift+A + physical keyboard PIN entry + Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeGH(); closePIN(); return; }
+  if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+    e.preventDefault();
+    if (document.body.classList.contains('admin-mode')) disableAdmin();
+    else openPIN();
+    return;
+  }
+  // Physical keyboard digits while PIN overlay is open
+  if (!pinOverlay.classList.contains('open')) return;
+  if (e.key >= '0' && e.key <= '9') {
+    e.preventDefault();
+    if (pinBuffer.length < 4) { pinBuffer += e.key; updateDots(); }
+    if (pinBuffer.length === 4) setTimeout(checkPIN, 120);
+  } else if (e.key === 'Backspace') {
+    e.preventDefault();
+    pinBuffer = pinBuffer.slice(0, -1);
+    updateDots();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (pinBuffer.length === 4) checkPIN();
+  }
+});
+
+// Restore session if already authenticated this tab
+if (sessionStorage.getItem(PIN_KEY)) enableAdmin();
+
+// Nav highlight
+const sects = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sects.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navAs.forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--ink)' : ''; });
+});
+
+render();
+</script>
+
+</body>
+</html>
